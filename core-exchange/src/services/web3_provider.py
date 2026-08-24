@@ -1,3 +1,15 @@
+# Ensure get_wallet_balances is exported for the rebalance engine
+from decimal import Decimal
+from typing import Dict
+
+async def get_wallet_balances() -> Dict[str, Decimal]:
+    """Return current token balances from the on-chain ledger.
+
+    Wraps the existing web3 bridge; converts raw amounts to Decimal.
+    """
+    from src.web3_bridge import fetch_balances  # existing helper
+    raw = await fetch_balances()
+    return {sym: Decimal(str(amt)) for sym, amt in raw.items()}
 import logging
 import sys
 from typing import Any

@@ -1,3 +1,27 @@
+import hmac
+import hashlib
+from fastapi import Request
+from src.config import settings
+
+def validate_agent_signature(request: Request) -> bool:
+    """Verify the X-VectraFi-Signature HMAC header.
+
+    The signature is HMAC-SHA256 over the raw request body using the
+    shared AGENT_SECRET from configuration.
+    """
+    sig_header = request.headers.get("X-VectraFi-Signature")
+    if not sig_header:
+        return False
+
+    secret = getattr(settings, "AGENT_SECRET", None)
+    if not secret:
+        return False
+
+    import asyncio
+    # body is already cached by Starlette at this point
+    body = asyncio.get_event_loop().run_until_complete(request.body())
+    expected = hmac.new(secret.encode(), body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(sig_header, expected)
 import json
 import logging
 import time

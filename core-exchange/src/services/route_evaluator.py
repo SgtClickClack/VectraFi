@@ -1,3 +1,24 @@
+# Add execute_swap_route for the rebalance engine
+from decimal import Decimal
+
+async def execute_swap_route(
+    token_in: str,
+    token_out: str,
+    amount: Decimal,
+    side: str,
+) -> dict:
+    """Interface with the underlying swap routing engine.
+
+    Delegates to the existing DEX aggregator / AMM router.
+    """
+    from src.web3_bridge import submit_swap  # existing low-level call
+    result = await submit_swap(
+        token_in=token_in,
+        token_out=token_out,
+        amount=str(amount),
+        side=side,
+    )
+    return result
 """
 Cognitive Token Cost Throttling — lean programmatic route evaluator.
 

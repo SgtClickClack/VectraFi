@@ -1,7 +1,10 @@
 import logging
+from src.routes.rebalance import router as rebalance_router
 import os
 import sys
 import time
+# Register rebalance router
+app.include_router(rebalance_router)
 from pathlib import Path
 
 from fastapi import FastAPI, Request

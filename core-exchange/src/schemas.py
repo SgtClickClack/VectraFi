@@ -1,3 +1,6 @@
+# Append rebalance schemas if not already present
+# (schemas are defined in routes/rebalance.py for locality;
+#  this entry ensures the module is importable for OpenAPI generation)
 import re
 from typing import Any, Literal
 

@@ -1,3 +1,15 @@
+# Ensure get_spot_prices is available for rebalance calculations
+from decimal import Decimal
+from typing import Dict, List
+
+async def get_spot_prices(symbols: List[str]) -> Dict[str, Decimal]:
+    """Fetch current USD spot prices for the given token symbols."""
+    from src.services.route_evaluator import get_price_feed  # existing
+    prices: Dict[str, Decimal] = {}
+    for sym in symbols:
+        raw = await get_price_feed(sym)
+        prices[sym] = Decimal(str(raw)) if raw else Decimal("0")
+    return prices
 import logging
 import time
 from typing import Any
